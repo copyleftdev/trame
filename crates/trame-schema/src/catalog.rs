@@ -473,6 +473,257 @@ static TS837P: TransactionSetDef = TransactionSetDef {
 };
 
 // ---------------------------------------------------------------------------
+// 835 — Health Care Claim Payment/Remittance Advice — 005010X221A1
+// ---------------------------------------------------------------------------
+
+static TS835_HEADER_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "ST", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "BPR", usage: Usage::Required, max_use: 1, position: 20 },
+    SegmentRef { segment_id: "TRN", usage: Usage::Required, max_use: 1, position: 30 },
+];
+
+// Loop 1000A — Payer Identification
+static TS835_1000A_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "N1", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "N3", usage: Usage::Required, max_use: 1, position: 20 },
+    SegmentRef { segment_id: "N4", usage: Usage::Required, max_use: 1, position: 30 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 4, position: 40 },
+    SegmentRef { segment_id: "PER", usage: Usage::Situational, max_use: 3, position: 50 },
+];
+
+// Loop 1000B — Payee Identification
+static TS835_1000B_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "N1", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "N3", usage: Usage::Situational, max_use: 1, position: 20 },
+    SegmentRef { segment_id: "N4", usage: Usage::Situational, max_use: 1, position: 30 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 4, position: 40 },
+];
+
+static TS835_HEADER_LOOPS: &[LoopDef] = &[
+    LoopDef {
+        id: "1000A",
+        name: "Payer Identification",
+        usage: Usage::Required,
+        repeat_count: 1,
+        trigger_segment: "N1",
+        qualifier: Some(QualifierMatch { element_position: 1, values: &["PR"] }),
+        segments: TS835_1000A_SEGMENTS,
+        children: &[],
+    },
+    LoopDef {
+        id: "1000B",
+        name: "Payee Identification",
+        usage: Usage::Required,
+        repeat_count: 1,
+        trigger_segment: "N1",
+        qualifier: Some(QualifierMatch { element_position: 1, values: &["PE"] }),
+        segments: TS835_1000B_SEGMENTS,
+        children: &[],
+    },
+];
+
+// Loop 2110 — Service Payment Information
+static TS835_2110_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "SVC", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "DTM", usage: Usage::Situational, max_use: 3, position: 20 },
+    SegmentRef { segment_id: "CAS", usage: Usage::Situational, max_use: 99, position: 30 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 24, position: 40 },
+    SegmentRef { segment_id: "AMT", usage: Usage::Situational, max_use: 12, position: 50 },
+    SegmentRef { segment_id: "QTY", usage: Usage::Situational, max_use: 6, position: 60 },
+    SegmentRef { segment_id: "LQ", usage: Usage::Situational, max_use: 99, position: 70 },
+];
+
+// Loop 2100 — Claim Payment Information
+static TS835_2100_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "CLP", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "CAS", usage: Usage::Situational, max_use: 99, position: 20 },
+    SegmentRef { segment_id: "NM1", usage: Usage::Situational, max_use: 9, position: 30 },
+    SegmentRef { segment_id: "MIA", usage: Usage::Situational, max_use: 1, position: 40 },
+    SegmentRef { segment_id: "MOA", usage: Usage::Situational, max_use: 1, position: 50 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 14, position: 60 },
+    SegmentRef { segment_id: "DTM", usage: Usage::Situational, max_use: 4, position: 70 },
+    SegmentRef { segment_id: "PER", usage: Usage::Situational, max_use: 3, position: 80 },
+    SegmentRef { segment_id: "AMT", usage: Usage::Situational, max_use: 14, position: 90 },
+    SegmentRef { segment_id: "QTY", usage: Usage::Situational, max_use: 14, position: 100 },
+];
+
+static TS835_2100_CHILDREN: &[LoopDef] = &[
+    LoopDef {
+        id: "2110",
+        name: "Service Payment Information",
+        usage: Usage::Situational,
+        repeat_count: 999,
+        trigger_segment: "SVC",
+        qualifier: None,
+        segments: TS835_2110_SEGMENTS,
+        children: &[],
+    },
+];
+
+// Loop 2000 — Header Number
+static TS835_2000_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "LX", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "TS3", usage: Usage::Situational, max_use: 1, position: 20 },
+    SegmentRef { segment_id: "TS2", usage: Usage::Situational, max_use: 1, position: 30 },
+];
+
+static TS835_2000_CHILDREN: &[LoopDef] = &[
+    LoopDef {
+        id: "2100",
+        name: "Claim Payment Information",
+        usage: Usage::Required,
+        repeat_count: u32::MAX,
+        trigger_segment: "CLP",
+        qualifier: None,
+        segments: TS835_2100_SEGMENTS,
+        children: TS835_2100_CHILDREN,
+    },
+];
+
+static TS835_DETAIL_LOOPS: &[LoopDef] = &[
+    LoopDef {
+        id: "2000",
+        name: "Header Number",
+        usage: Usage::Required,
+        repeat_count: u32::MAX,
+        trigger_segment: "LX",
+        qualifier: None,
+        segments: TS835_2000_SEGMENTS,
+        children: TS835_2000_CHILDREN,
+    },
+];
+
+static TS835_TRAILER_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "SE", usage: Usage::Required, max_use: 1, position: 10 },
+];
+
+static TS835: TransactionSetDef = TransactionSetDef {
+    id: "835",
+    name: "Health Care Claim Payment/Remittance Advice",
+    functional_group_id: "HP",
+    version: "005010",
+    implementation_ref: Some("005010X221A1"),
+    header_segments: TS835_HEADER_SEGMENTS,
+    header_loops: TS835_HEADER_LOOPS,
+    detail_loops: TS835_DETAIL_LOOPS,
+    summary_loops: &[],
+    trailer_segments: TS835_TRAILER_SEGMENTS,
+};
+
+// ---------------------------------------------------------------------------
+// 850 — Purchase Order — 004010
+// ---------------------------------------------------------------------------
+
+static TS850_HEADER_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "ST", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "BEG", usage: Usage::Required, max_use: 1, position: 20 },
+    SegmentRef { segment_id: "CUR", usage: Usage::Situational, max_use: 1, position: 30 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 12, position: 40 },
+    SegmentRef { segment_id: "PER", usage: Usage::Situational, max_use: 3, position: 50 },
+    SegmentRef { segment_id: "DTM", usage: Usage::Situational, max_use: 10, position: 60 },
+];
+
+// Loop N1 (header-level) — Party Identification
+static TS850_N1_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "N1", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "N2", usage: Usage::Situational, max_use: 2, position: 20 },
+    SegmentRef { segment_id: "N3", usage: Usage::Situational, max_use: 2, position: 30 },
+    SegmentRef { segment_id: "N4", usage: Usage::Situational, max_use: 1, position: 40 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 12, position: 50 },
+    SegmentRef { segment_id: "PER", usage: Usage::Situational, max_use: 3, position: 60 },
+];
+
+// Line-level N1 loop inside PO1
+static TS850_PO1_N1_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "N1", usage: Usage::Situational, max_use: 1, position: 10 },
+];
+
+// Loop PO1 — Line Item
+static TS850_PO1_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "PO1", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "PID", usage: Usage::Situational, max_use: 1000, position: 20 },
+    SegmentRef { segment_id: "MEA", usage: Usage::Situational, max_use: 40, position: 30 },
+    SegmentRef { segment_id: "REF", usage: Usage::Situational, max_use: 12, position: 40 },
+    SegmentRef { segment_id: "DTM", usage: Usage::Situational, max_use: 10, position: 50 },
+    SegmentRef { segment_id: "SAC", usage: Usage::Situational, max_use: 25, position: 60 },
+];
+
+static TS850_PO1_CHILDREN: &[LoopDef] = &[
+    LoopDef {
+        id: "N1",
+        name: "Line-Level Party Identification",
+        usage: Usage::Situational,
+        repeat_count: 200,
+        trigger_segment: "N1",
+        qualifier: None,
+        segments: TS850_PO1_N1_SEGMENTS,
+        children: &[],
+    },
+];
+
+// Loop CTT — Transaction Totals
+static TS850_CTT_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "CTT", usage: Usage::Required, max_use: 1, position: 10 },
+    SegmentRef { segment_id: "AMT", usage: Usage::Situational, max_use: 1, position: 20 },
+];
+
+static TS850_HEADER_LOOPS: &[LoopDef] = &[
+    LoopDef {
+        id: "N1",
+        name: "Party Identification",
+        usage: Usage::Situational,
+        repeat_count: 200,
+        trigger_segment: "N1",
+        qualifier: None,
+        segments: TS850_N1_SEGMENTS,
+        children: &[],
+    },
+];
+
+static TS850_DETAIL_LOOPS: &[LoopDef] = &[
+    LoopDef {
+        id: "PO1",
+        name: "Line Item",
+        usage: Usage::Required,
+        repeat_count: 100_000,
+        trigger_segment: "PO1",
+        qualifier: None,
+        segments: TS850_PO1_SEGMENTS,
+        children: TS850_PO1_CHILDREN,
+    },
+];
+
+static TS850_SUMMARY_LOOPS: &[LoopDef] = &[
+    LoopDef {
+        id: "CTT",
+        name: "Transaction Totals",
+        usage: Usage::Situational,
+        repeat_count: 1,
+        trigger_segment: "CTT",
+        qualifier: None,
+        segments: TS850_CTT_SEGMENTS,
+        children: &[],
+    },
+];
+
+static TS850_TRAILER_SEGMENTS: &[SegmentRef] = &[
+    SegmentRef { segment_id: "SE", usage: Usage::Required, max_use: 1, position: 10 },
+];
+
+static TS850: TransactionSetDef = TransactionSetDef {
+    id: "850",
+    name: "Purchase Order",
+    functional_group_id: "PO",
+    version: "004010",
+    implementation_ref: None,
+    header_segments: TS850_HEADER_SEGMENTS,
+    header_loops: TS850_HEADER_LOOPS,
+    detail_loops: TS850_DETAIL_LOOPS,
+    summary_loops: TS850_SUMMARY_LOOPS,
+    trailer_segments: TS850_TRAILER_SEGMENTS,
+};
+
+// ---------------------------------------------------------------------------
 // Registry
 // ---------------------------------------------------------------------------
 
@@ -489,7 +740,7 @@ impl Registry {
     /// definitions.
     pub fn new() -> Self {
         Self {
-            sets: vec![&TS997, &TS270, &TS837P],
+            sets: vec![&TS997, &TS270, &TS837P, &TS835, &TS850],
         }
     }
 
@@ -591,7 +842,7 @@ mod tests {
     #[test]
     fn registry_all() {
         let reg = Registry::new();
-        assert_eq!(reg.all().len(), 3);
+        assert_eq!(reg.all().len(), 5);
     }
 
     #[test]
@@ -673,5 +924,100 @@ mod tests {
         let claim_loop = &ts.detail_loops[3];
         assert_eq!(claim_loop.children.len(), 1);
         assert_eq!(claim_loop.children[0].id, "2400");
+    }
+
+    #[test]
+    fn registry_lookup_835_by_impl_ref() {
+        let reg = Registry::new();
+        let ts = reg
+            .lookup_by_impl_ref("005010X221A1")
+            .expect("835 by impl ref");
+        assert_eq!(ts.id, "835");
+        assert_eq!(ts.name, "Health Care Claim Payment/Remittance Advice");
+        assert_eq!(ts.functional_group_id, "HP");
+    }
+
+    #[test]
+    fn registry_lookup_850_by_id_version() {
+        let reg = Registry::new();
+        let ts = reg.lookup("850", "004010").expect("850 should be registered");
+        assert_eq!(ts.id, "850");
+        assert_eq!(ts.name, "Purchase Order");
+        assert_eq!(ts.functional_group_id, "PO");
+        assert_eq!(ts.implementation_ref, None);
+    }
+
+    #[test]
+    fn ts835_loops() {
+        let ts = &TS835;
+
+        // Header segments: ST, BPR, TRN
+        assert_eq!(ts.header_segments.len(), 3);
+        assert_eq!(ts.header_segments[0].segment_id, "ST");
+        assert_eq!(ts.header_segments[1].segment_id, "BPR");
+        assert_eq!(ts.header_segments[2].segment_id, "TRN");
+
+        // Header loops: 1000A (Payer), 1000B (Payee)
+        assert_eq!(ts.header_loops.len(), 2);
+        assert_eq!(ts.header_loops[0].id, "1000A");
+        assert_eq!(ts.header_loops[0].name, "Payer Identification");
+        assert_eq!(ts.header_loops[1].id, "1000B");
+        assert_eq!(ts.header_loops[1].name, "Payee Identification");
+
+        // Detail loops: 2000 (Header Number)
+        assert_eq!(ts.detail_loops.len(), 1);
+        let loop_2000 = &ts.detail_loops[0];
+        assert_eq!(loop_2000.id, "2000");
+        assert_eq!(loop_2000.trigger_segment, "LX");
+
+        // 2000 child: 2100 (Claim Payment)
+        assert_eq!(loop_2000.children.len(), 1);
+        let loop_2100 = &loop_2000.children[0];
+        assert_eq!(loop_2100.id, "2100");
+        assert_eq!(loop_2100.trigger_segment, "CLP");
+
+        // 2100 child: 2110 (Service Payment)
+        assert_eq!(loop_2100.children.len(), 1);
+        let loop_2110 = &loop_2100.children[0];
+        assert_eq!(loop_2110.id, "2110");
+        assert_eq!(loop_2110.trigger_segment, "SVC");
+
+        // Trailer: SE
+        assert_eq!(ts.trailer_segments.len(), 1);
+        assert_eq!(ts.trailer_segments[0].segment_id, "SE");
+    }
+
+    #[test]
+    fn ts850_loops() {
+        let ts = &TS850;
+
+        // Header segments: ST, BEG, CUR, REF, PER, DTM
+        assert_eq!(ts.header_segments.len(), 6);
+        assert_eq!(ts.header_segments[0].segment_id, "ST");
+        assert_eq!(ts.header_segments[1].segment_id, "BEG");
+
+        // Header loops: N1 (Party Identification)
+        assert_eq!(ts.header_loops.len(), 1);
+        assert_eq!(ts.header_loops[0].id, "N1");
+        assert_eq!(ts.header_loops[0].name, "Party Identification");
+
+        // Detail loops: PO1 (Line Item)
+        assert_eq!(ts.detail_loops.len(), 1);
+        let po1_loop = &ts.detail_loops[0];
+        assert_eq!(po1_loop.id, "PO1");
+        assert_eq!(po1_loop.trigger_segment, "PO1");
+
+        // PO1 child: N1 (Line-Level)
+        assert_eq!(po1_loop.children.len(), 1);
+        assert_eq!(po1_loop.children[0].id, "N1");
+
+        // Summary loops: CTT (Transaction Totals)
+        assert_eq!(ts.summary_loops.len(), 1);
+        assert_eq!(ts.summary_loops[0].id, "CTT");
+        assert_eq!(ts.summary_loops[0].trigger_segment, "CTT");
+
+        // Trailer: SE
+        assert_eq!(ts.trailer_segments.len(), 1);
+        assert_eq!(ts.trailer_segments[0].segment_id, "SE");
     }
 }

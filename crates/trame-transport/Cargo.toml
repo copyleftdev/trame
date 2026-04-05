@@ -1,6 +1,6 @@
 [package]
 name = "trame-transport"
-description = "AS2 and SFTP transport protocols for EDI"
+description = "EDI transport abstractions and implementations"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,6 +8,11 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+trame-wire = { workspace = true }
+
+[dev-dependencies]
+trame-dst = { workspace = true }
+trame-generate = { workspace = true }
 
 [lints]
 workspace = true

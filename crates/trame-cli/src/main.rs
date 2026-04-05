@@ -17,6 +17,11 @@ fn main() {
         "from-json" => commands::from_json::run(&args[2..]),
         "fake" => commands::fake::run(&args[2..]),
         "info" => commands::info::run(&args[2..]),
+        "receive" => commands::receive::run(&args[2..]),
+        "status" => commands::status::run(&args[2..]),
+        "partners" => commands::partners::run(&args[2..]),
+        "audit" => commands::audit::run(&args[2..]),
+        "search" => commands::search::run(&args[2..]),
         "help" | "--help" | "-h" => {
             print_usage();
             Ok(())
@@ -58,6 +63,11 @@ fn print_usage() {
     println!("    from-json   Convert JSON back to X12");
     println!("    fake        Generate fake X12 test data");
     println!("    info        Show interchange/group/transaction summary");
+    println!("    receive     Receive and store an X12 interchange");
+    println!("    status      Show interchange lifecycle status");
+    println!("    partners    Manage trading partners");
+    println!("    audit       View audit trail for an interchange");
+    println!("    search      Query stored interchanges");
     println!("    help        Show this help message");
     println!("    version     Show version");
     println!();

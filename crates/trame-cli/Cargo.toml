@@ -13,6 +13,7 @@ trame-schema = { workspace = true }
 trame-validate = { workspace = true }
 trame-transform = { workspace = true }
 trame-generate = { workspace = true }
+trame-store = { workspace = true }
 
 [[bin]]
 name = "trame"

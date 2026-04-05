@@ -10,6 +10,8 @@
 //!
 //! Built-in schemas are provided for:
 //! - 837P (Professional Claim) — 005010X222A1
+//! - 835 (Remittance Advice) — 005010X221A1
+//! - 850 (Purchase Order) — 004010
 //! - 270 (Eligibility Inquiry) — 005010X279A1
 //! - 997 (Functional Acknowledgment)
 
