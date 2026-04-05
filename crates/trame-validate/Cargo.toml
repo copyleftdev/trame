@@ -4,7 +4,7 @@ description = "X12 EDI validation engine with 997/999 acknowledgment generation"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+license = "BUSL-1.1"
 repository.workspace = true
 
 [dependencies]

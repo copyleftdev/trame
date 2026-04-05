@@ -337,7 +337,17 @@ One external dependency in the entire workspace. It compiles SQLite from C sourc
 
 ## License
 
-Apache-2.0
+Trame uses a dual-license model:
+
+**Apache-2.0** — Parser, schemas, testing framework, CLI:
+`trame-wire`, `trame-dst`, `trame-schema`, `trame-cli`
+
+**BSL-1.1** — Validation, generation, transformation, storage, transport:
+`trame-validate`, `trame-generate`, `trame-transform`, `trame-store`, `trame-transport`
+
+BSL-licensed crates convert to Apache-2.0 on **2030-04-05**. Until then, production use requires a commercial license. Evaluation, development, and testing are free.
+
+See [LICENSE-APACHE](LICENSE-APACHE) and [LICENSE-BSL](LICENSE-BSL) for full terms.
 
 ## Status
 

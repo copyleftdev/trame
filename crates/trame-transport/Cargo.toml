@@ -4,7 +4,7 @@ description = "EDI transport abstractions and implementations"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+license = "BUSL-1.1"
 repository.workspace = true
 
 [dependencies]

@@ -4,7 +4,7 @@ description = "Bidirectional X12 to JSON transformation with zero dependencies"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+license = "BUSL-1.1"
 repository.workspace = true
 
 [dependencies]
