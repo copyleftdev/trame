@@ -1,0 +1,15 @@
+[package]
+name = "trame-validate"
+description = "X12 EDI validation engine with 997/999 acknowledgment generation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+trame-wire = { workspace = true }
+trame-schema = { workspace = true }
+
+[lints]
+workspace = true

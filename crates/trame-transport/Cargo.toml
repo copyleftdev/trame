@@ -1,0 +1,13 @@
+[package]
+name = "trame-transport"
+description = "AS2 and SFTP transport protocols for EDI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

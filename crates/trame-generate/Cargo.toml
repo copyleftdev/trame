@@ -1,0 +1,15 @@
+[package]
+name = "trame-generate"
+description = "Type-safe X12 document builder and generator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+trame-wire = { workspace = true }
+trame-schema = { workspace = true }
+
+[lints]
+workspace = true
