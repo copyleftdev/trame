@@ -9,6 +9,7 @@ members = [
     "crates/trame-transport",
     "crates/trame-cli",
     "crates/trame-dst",
+    "crates/trame-store",
 ]
 
 [workspace.package]
@@ -27,6 +28,8 @@ trame-generate = { path = "crates/trame-generate" }
 trame-transform = { path = "crates/trame-transform" }
 trame-transport = { path = "crates/trame-transport" }
 trame-dst = { path = "crates/trame-dst" }
+trame-store = { path = "crates/trame-store" }
+rusqlite = { version = "0.34", features = ["bundled"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

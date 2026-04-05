@@ -1,0 +1,20 @@
+[package]
+name = "trame-store"
+description = "SQLite-backed EDI interchange storage, tracking, and audit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rusqlite = { workspace = true }
+trame-wire = { workspace = true }
+trame-validate = { workspace = true }
+
+[dev-dependencies]
+trame-generate = { workspace = true }
+trame-dst = { workspace = true }
+
+[lints]
+workspace = true
