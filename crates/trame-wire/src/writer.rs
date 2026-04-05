@@ -300,7 +300,7 @@ mod tests {
         let segs: Vec<Segment<'_>> = parser.collect::<Result<Vec<_>, _>>().unwrap();
 
         assert_eq!(segs.len(), 2);
-        assert_eq!(segs[0].id_str(), "NM1");
+        assert_eq!(segs[0].id_str().unwrap(), "NM1");
         assert_eq!(segs[0].element_str(1), Some("IL"));
         assert_eq!(segs[0].element_str(3), Some("DOE"));
         assert_eq!(segs[0].element_str(4), Some("JOHN"));
@@ -308,7 +308,7 @@ mod tests {
         assert_eq!(segs[0].element_str(8), Some("MI"));
         assert_eq!(segs[0].element_str(9), Some("12345"));
 
-        assert_eq!(segs[1].id_str(), "DTP");
+        assert_eq!(segs[1].id_str().unwrap(), "DTP");
         assert_eq!(segs[1].element_str(2), Some("D8"));
         assert_eq!(segs[1].element_str(3), Some("20210901"));
     }

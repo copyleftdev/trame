@@ -54,7 +54,7 @@ impl<'a> Isa<'a> {
             return Err(ParseError::new(
                 ParseErrorKind::InvalidEnvelope,
                 0,
-                format!("expected ISA segment, got {:?}", segment.id_str()),
+                format!("expected ISA segment, got {:?}", segment.id_str().unwrap_or("<non-utf8>")),
             ));
         }
 
@@ -121,7 +121,7 @@ impl<'a> Gs<'a> {
             return Err(ParseError::new(
                 ParseErrorKind::InvalidEnvelope,
                 0,
-                format!("expected GS segment, got {:?}", segment.id_str()),
+                format!("expected GS segment, got {:?}", segment.id_str().unwrap_or("<non-utf8>")),
             ));
         }
 
@@ -169,7 +169,7 @@ impl<'a> St<'a> {
             return Err(ParseError::new(
                 ParseErrorKind::InvalidEnvelope,
                 0,
-                format!("expected ST segment, got {:?}", segment.id_str()),
+                format!("expected ST segment, got {:?}", segment.id_str().unwrap_or("<non-utf8>")),
             ));
         }
 

@@ -162,13 +162,13 @@ mod tests {
         let segments: Vec<_> = parser.collect::<Result<Vec<_>, _>>().unwrap();
 
         assert_eq!(segments.len(), 7);
-        assert_eq!(segments[0].id_str(), "ISA");
-        assert_eq!(segments[1].id_str(), "GS");
-        assert_eq!(segments[2].id_str(), "ST");
-        assert_eq!(segments[3].id_str(), "BHT");
-        assert_eq!(segments[4].id_str(), "SE");
-        assert_eq!(segments[5].id_str(), "GE");
-        assert_eq!(segments[6].id_str(), "IEA");
+        assert_eq!(segments[0].id_str().unwrap(), "ISA");
+        assert_eq!(segments[1].id_str().unwrap(), "GS");
+        assert_eq!(segments[2].id_str().unwrap(), "ST");
+        assert_eq!(segments[3].id_str().unwrap(), "BHT");
+        assert_eq!(segments[4].id_str().unwrap(), "SE");
+        assert_eq!(segments[5].id_str().unwrap(), "GE");
+        assert_eq!(segments[6].id_str().unwrap(), "IEA");
     }
 
     #[test]
@@ -178,10 +178,10 @@ mod tests {
         let parser = Parser::new(input.as_bytes()).unwrap();
         let segments: Vec<_> = parser.collect::<Result<Vec<_>, _>>().unwrap();
         assert_eq!(segments.len(), 4);
-        assert_eq!(segments[0].id_str(), "ISA");
-        assert_eq!(segments[1].id_str(), "GS");
-        assert_eq!(segments[2].id_str(), "GE");
-        assert_eq!(segments[3].id_str(), "IEA");
+        assert_eq!(segments[0].id_str().unwrap(), "ISA");
+        assert_eq!(segments[1].id_str().unwrap(), "GS");
+        assert_eq!(segments[2].id_str().unwrap(), "GE");
+        assert_eq!(segments[3].id_str().unwrap(), "IEA");
     }
 
     #[test]
@@ -222,7 +222,7 @@ mod tests {
         let parser = Parser::with_delimiters(input, Delimiters::default());
         let segments: Vec<_> = parser.collect::<Result<Vec<_>, _>>().unwrap();
         assert_eq!(segments.len(), 2);
-        assert_eq!(segments[1].id_str(), "SE");
+        assert_eq!(segments[1].id_str().unwrap(), "SE");
     }
 
     #[test]

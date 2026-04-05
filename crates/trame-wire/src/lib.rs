@@ -28,7 +28,7 @@
 //! let parser = Parser::new(input).unwrap();
 //! for segment in parser {
 //!     let seg = segment.unwrap();
-//!     println!("{}", seg.id_str());
+//!     println!("{}", seg.id_str().unwrap_or("???"));
 //! }
 //!
 //! // High-level: parse full interchange structure

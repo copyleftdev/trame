@@ -11,6 +11,7 @@ repository.workspace = true
 
 [dev-dependencies]
 criterion = { workspace = true }
+trame-dst = { workspace = true }
 
 [lints]
 workspace = true

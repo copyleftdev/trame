@@ -68,7 +68,7 @@ fn expect_segment_id(
             format!("expected {expected} segment to close {context}, but reached end of input"),
         ));
     }
-    let actual = segments[idx].id_str();
+    let actual = segments[idx].id_str().unwrap_or("<non-utf8>");
     if actual != expected {
         return Err(ParseError::new(
             ParseErrorKind::InvalidEnvelope,
@@ -237,8 +237,8 @@ mod tests {
             Some(b"005010X222A1".as_ref())
         );
         assert_eq!(txn.segments.len(), 2); // BHT + CLM
-        assert_eq!(txn.segments[0].id_str(), "BHT");
-        assert_eq!(txn.segments[1].id_str(), "CLM");
+        assert_eq!(txn.segments[0].id_str().unwrap(), "BHT");
+        assert_eq!(txn.segments[1].id_str().unwrap(), "CLM");
         assert_eq!(txn.se_segment_count, b"4");
         assert_eq!(txn.se_control_number, b"0001");
     }

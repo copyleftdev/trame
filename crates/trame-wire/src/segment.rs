@@ -89,12 +89,10 @@ impl<'a> Segment<'a> {
 
     /// The segment identifier as a `&str`.
     ///
-    /// # Panics
-    ///
-    /// Panics if the segment ID is not valid UTF-8. In practice X12 segment
-    /// identifiers are always ASCII.
-    pub fn id_str(&self) -> &str {
-        std::str::from_utf8(self.id()).expect("segment ID should be valid UTF-8")
+    /// Returns `None` if the segment ID is not valid UTF-8.
+    /// In practice, X12 segment identifiers are always ASCII.
+    pub fn id_str(&self) -> Option<&str> {
+        std::str::from_utf8(self.id()).ok()
     }
 
     /// Get an element by 0-based index (index 0 is the segment identifier).
@@ -161,7 +159,7 @@ mod tests {
     fn segment_id() {
         let seg = test_segment(b"ISA*00*          ");
         assert_eq!(seg.id(), b"ISA");
-        assert_eq!(seg.id_str(), "ISA");
+        assert_eq!(seg.id_str().unwrap(), "ISA");
     }
 
     #[test]
