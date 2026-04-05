@@ -343,4 +343,4 @@ Apache-2.0
 
 v0.1.0. The API is not yet stable. Everything works, everything is tested, but the schema coverage is still expanding and some transaction sets have abbreviated loop definitions.
 
-Built at [Zuub](https://zuub.com) for healthcare EDI infrastructure.
+Born from building healthcare claims infrastructure and wondering why every X12 tool was either broken, abandoned, or behind a paywall.
