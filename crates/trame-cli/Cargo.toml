@@ -9,6 +9,10 @@ repository.workspace = true
 
 [dependencies]
 trame-wire = { workspace = true }
+trame-schema = { workspace = true }
+trame-validate = { workspace = true }
+trame-transform = { workspace = true }
+trame-generate = { workspace = true }
 
 [[bin]]
 name = "trame"

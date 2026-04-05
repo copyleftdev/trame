@@ -10,6 +10,10 @@ repository.workspace = true
 [dependencies]
 trame-wire = { workspace = true }
 trame-schema = { workspace = true }
+trame-dst = { workspace = true }
+
+[dev-dependencies]
+trame-validate = { workspace = true }
 
 [lints]
 workspace = true

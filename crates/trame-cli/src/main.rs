@@ -1,17 +1,68 @@
 #![forbid(unsafe_code)]
-//! trame CLI — the X12 EDI Swiss Army knife.
-//!
-//! Commands:
-//!   trame fmt       Pretty-print raw X12
-//!   trame validate  Validate against implementation guides
-//!   trame to-json   Convert X12 to JSON
-//!   trame from-json Convert JSON to X12
-//!   trame diff      Semantic diff of two X12 files
-//!   trame fake      Generate test X12 data
-//!   trame lsp       Start LSP server
-//!   trame repl      Interactive REPL
+
+mod commands;
 
 fn main() {
-    eprintln!("trame v0.1.0 — X12 EDI toolkit");
-    eprintln!("Commands not yet implemented. See: https://github.com/copyleftdev/trame");
+    let args: Vec<String> = std::env::args().collect();
+
+    if args.len() < 2 {
+        print_usage();
+        std::process::exit(1);
+    }
+
+    let result = match args[1].as_str() {
+        "fmt" => commands::fmt::run(&args[2..]),
+        "validate" => commands::validate::run(&args[2..]),
+        "to-json" => commands::to_json::run(&args[2..]),
+        "from-json" => commands::from_json::run(&args[2..]),
+        "fake" => commands::fake::run(&args[2..]),
+        "info" => commands::info::run(&args[2..]),
+        "help" | "--help" | "-h" => {
+            print_usage();
+            Ok(())
+        }
+        "version" | "--version" | "-V" => {
+            print_version();
+            Ok(())
+        }
+        other => {
+            eprintln!("trame: unknown command '{other}'");
+            eprintln!("Run 'trame help' for usage.");
+            std::process::exit(1);
+        }
+    };
+
+    if let Err(e) = result {
+        eprintln!("trame: error: {e}");
+        std::process::exit(1);
+    }
+}
+
+fn print_version() {
+    println!("trame {}", env!("CARGO_PKG_VERSION"));
+}
+
+fn print_usage() {
+    println!(
+        "trame {} — the X12 EDI Swiss Army knife",
+        env!("CARGO_PKG_VERSION")
+    );
+    println!();
+    println!("USAGE:");
+    println!("    trame <command> [options] [file]");
+    println!();
+    println!("COMMANDS:");
+    println!("    fmt         Pretty-print X12 (one segment per line)");
+    println!("    validate    Validate X12 against implementation guides");
+    println!("    to-json     Convert X12 to JSON");
+    println!("    from-json   Convert JSON back to X12");
+    println!("    fake        Generate fake X12 test data");
+    println!("    info        Show interchange/group/transaction summary");
+    println!("    help        Show this help message");
+    println!("    version     Show version");
+    println!();
+    println!("INPUT:");
+    println!("    Pass a file path, or pipe via stdin:");
+    println!("    trame fmt claim.edi");
+    println!("    cat claim.edi | trame fmt");
 }

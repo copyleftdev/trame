@@ -1,6 +1,6 @@
 [package]
 name = "trame-transform"
-description = "Bidirectional X12 to JSON/XML/FHIR transformation"
+description = "Bidirectional X12 to JSON transformation with zero dependencies"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,9 @@ repository.workspace = true
 
 [dependencies]
 trame-wire = { workspace = true }
-trame-schema = { workspace = true }
+
+[dev-dependencies]
+trame-dst = { workspace = true }
 
 [lints]
 workspace = true
