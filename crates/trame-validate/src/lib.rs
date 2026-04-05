@@ -2,7 +2,13 @@
 //! X12 EDI validation engine.
 //!
 //! Validates X12 documents against transaction set schemas and implementation
-//! guides. Supports syntax validation (segment order, loop cardinality, element
-//! types), semantic validation (cross-segment rules), and implementation guide
-//! compliance. Generates 997 functional acknowledgments and 999 implementation
-//! acknowledgments automatically.
+//! guides. Generates 997 functional acknowledgments and 999 implementation
+//! acknowledgments.
+
+pub mod ack997;
+pub mod error;
+pub mod validator;
+
+pub use ack997::generate_997;
+pub use error::{Severity, ValidationError, ValidationErrorKind};
+pub use validator::{validate, validate_interchange, ValidationReport, ValidationResult};
